@@ -21,21 +21,16 @@ const SLOTS: Record<number, { x: number; scale: number; opacity: number; w: numb
 };
 
 export default function PhoneMockup() {
-  const [mounted, setMounted] = useState(false);
   const [step, setStep] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-
-  useEffect(() => { setMounted(true); }, []);
 
   const advance = useCallback(() => {
     setStep((s) => s + 1);
   }, []);
 
   useEffect(() => {
-    if (isPaused) return;
     const timer = setInterval(advance, CYCLE_INTERVAL);
     return () => clearInterval(timer);
-  }, [isPaused, advance]);
+  }, [advance]);
 
   const activeIndex = ((step % TOTAL) + TOTAL) % TOTAL;
 
@@ -58,11 +53,7 @@ export default function PhoneMockup() {
   }
 
   return (
-    <div
-      className="relative w-full flex items-center justify-center"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-    >
+    <div className="relative w-full flex items-center justify-center">
       {/* ── IMAGE CONVEYOR BELT ── */}
       <div
         className="absolute z-20 pointer-events-none"
@@ -121,7 +112,7 @@ export default function PhoneMockup() {
 
       {/* ── PHONE FRAME ── */}
       <motion.div
-        initial={mounted ? { opacity: 0, y: 40, scale: 0.95 } : false}
+        initial={{ opacity: 0, y: 40, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.8, delay: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
         className="relative z-10 w-[280px] sm:w-[300px] md:w-[320px]"
